@@ -97,6 +97,50 @@ body.dashboard-mode #dash{display:grid}
 @media(max-width:480px){#verify.verify-page{padding:18px}.verify-card{border-radius:25px}.verify-symbol{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.verify-submit{transition:none}}
 
+
+/* Refined authentication experience */
+.auth-page{min-height:calc(100vh - 68px);display:grid;grid-template-columns:minmax(320px,1fr) minmax(420px,1fr);background:var(--bg);color:var(--ink)}
+.auth-showcase{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:700px;padding:clamp(34px,6vw,76px);overflow:hidden;background:radial-gradient(circle at 85% 20%,#ffffff20,transparent 28%),linear-gradient(145deg,#080f3b,#15245f 65%,#263d85);color:#fff}
+.auth-showcase:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff20;border-radius:50%;right:-170px;bottom:-150px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff05}
+.auth-logo{display:flex;align-items:center;gap:12px;color:#fff;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.25rem}
+.auth-logo-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--o);color:var(--deep)}
+.auth-showcase-copy{position:relative;z-index:1;max-width:520px;margin:70px 0}
+.auth-eyebrow{display:block;color:#d5dcfa;font-size:.7rem;font-weight:800;letter-spacing:.18em}
+.auth-showcase h1{margin:18px 0;font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.04;letter-spacing:-.045em}
+.auth-showcase-copy>p{max-width:420px;color:#d0d8f2;font-size:1.08rem}
+.auth-points{display:grid;gap:22px;margin-top:42px}
+.auth-points>div{display:flex;align-items:center;gap:14px}
+.auth-points>div>span{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#ffffff1c;color:#fff}
+.auth-points b,.auth-points small{display:block}.auth-points small{margin-top:3px;color:#c2cceb}
+.auth-showcase-footer{position:relative;z-index:1;color:#c4cceb;font-size:.82rem}
+.auth-form-side{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px clamp(24px,6vw,88px)}
+.auth-form-card{width:min(100%,440px)}
+.auth-form-card .auth-eyebrow{color:#9a5a21}
+.auth-form-card h2{margin:12px 0 8px;font-size:2rem;letter-spacing:-.035em}
+.auth-subtitle{margin:0 0 25px;color:var(--mute)}
+.google-auth,.auth-submit{width:100%;min-height:52px;border-radius:11px;font:700 .98rem 'Source Sans 3';cursor:pointer}
+.google-auth{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.google-g{font:bold 1.2rem Arial;color:#4285f4}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:22px 0;color:var(--mute);font-size:.78rem}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+.auth-label{display:block;margin:0 0 7px;font-size:.82rem;font-weight:700;color:var(--ink)}
+.auth-input{width:100%;height:49px;margin:0 0 17px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;outline:none}
+.auth-input:focus{border-color:#6c7ed0;box-shadow:0 0 0 3px #6c7ed01c}
+.auth-password-heading{display:flex;align-items:center;justify-content:space-between}
+.text-action{margin:0 0 7px;padding:0;border:0;background:none;color:#b75c13;font:600 .8rem 'Source Sans 3';cursor:pointer}
+.auth-submit{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:5px;border:0;background:var(--o);color:var(--deep)}
+.auth-submit span{font-size:1.2rem}
+.auth-note{min-height:22px;margin:12px 0 0;color:#c35b36;text-align:center;font-size:.86rem}
+.auth-switch{text-align:center;margin:15px 0;color:var(--mute);font-size:.9rem}
+.auth-switch a{color:#b75c13;font-weight:700}
+.auth-back{display:block;margin-top:22px;text-align:center;color:var(--mute);font-size:.85rem}
+.auth-legal{max-width:440px;margin:30px 0 0;color:var(--mute);font-size:.75rem;text-align:center}
+.auth-page.signup-mode #nameLabel,.auth-page.signup-mode #fullName{display:block}
+.auth-page:not(.signup-mode) #nameLabel,.auth-page:not(.signup-mode) #fullName{display:none}
+.auth-page:not(.signup-mode) #forgot{display:inline}
+.auth-page.signup-mode #forgot{display:none}
+@media(max-width:850px){.auth-page{grid-template-columns:1fr}.auth-showcase{min-height:auto;padding:28px 26px 36px}.auth-showcase-copy{margin:48px 0 20px}.auth-showcase h1{font-size:2.7rem}.auth-points{margin-top:25px;gap:15px}.auth-showcase-footer{display:none}.auth-form-side{padding:42px 24px 55px}}
+@media(max-width:480px){.auth-showcase{padding:24px 22px 30px}.auth-showcase-copy{margin:35px 0 12px}.auth-showcase h1{font-size:2.25rem}.auth-form-side{padding:34px 22px 45px}.auth-form-card h2{font-size:1.75rem}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#home"><i></i>Ayodeezylogs</a><nav class="links"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a></nav><a href="#login">Log in</a><a class="btn" href="#signup">Sign up</a></div></header>
 <main id="home">
@@ -114,22 +158,36 @@ body.dashboard-mode #dash{display:grid}
 <section class="cta"><div class="w"><h2>Ready when you are</h2><a class="btn" href="#signup">Create account</a></div></section>
 <footer><div class="w"><div class="cols"><div><a class="logo" style="color:#fff"><i></i>Ayodeezylogs</a><p>Verification numbers, paid from one wallet.</p></div><div><b>Explore</b><a href="#apps">Apps</a><a href="#prices">Prices</a><a href="#faq">Questions</a></div><div><b>Account</b><a href="#signup">Sign up</a><a href="#login">Log in</a></div></div><small>Design preview. Prices and codes are samples.</small></div></footer>
 </main>
-<main id="auth" class="hide"><h2 id="title">Create account</h2><button class="btn ghost" id="google">Continue with Google</button><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" id="go">Create account</button><button class="btn ghost" id="forgot" type="button">Forgot password?</button><p id="note" aria-live="polite"></p><a href="#home">Back to home</a></main>
-<main id="verify" class="hide verify-page">
-  <div class="verify-orb orb-one"></div><div class="verify-orb orb-two"></div>
-  <section class="verify-card" aria-labelledby="verifyTitle">
-    <a class="verify-brand" href="#home"><span class="verify-brand-mark">A</span> Ayodeezylogs</a>
-    <div class="verify-symbol" aria-hidden="true">✉</div>
-    <span class="verify-kicker">SECURITY CHECK</span>
-    <h1 id="verifyTitle">Verify it's you</h1>
-    <p class="verify-copy">We've sent a six-digit verification code to your email address. Enter it below to continue to your dashboard.</p>
-    <label class="verify-label" for="emailCode">6-digit verification code</label>
-    <input id="emailCode" class="verify-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="verifyNote">
-    <button class="verify-submit" id="verifyCode" type="button">Verify and continue <span aria-hidden="true">→</span></button>
-    <button class="verify-resend" id="resend" type="button">Didn't receive a code? Resend</button>
-    <p id="verifyNote" class="verify-note" aria-live="polite"></p>
-    <a class="verify-back" href="#login">← Back to sign in</a>
-    <div class="verify-foot"><span class="verify-lock">▣</span> Your code expires in 10 minutes. Never share it.</div>
+<main id="auth" class="hide auth-page">
+  <section class="auth-showcase">
+    <a class="auth-logo" href="#home"><span class="auth-logo-mark">A</span> Ayodeezylogs</a>
+    <div class="auth-showcase-copy">
+      <span class="auth-eyebrow">YOUR ACCOUNT. YOUR CONTROL.</span>
+      <h1>Everything starts with a simpler sign in.</h1>
+      <p>Access your workspace, manage your account and keep everything organised in one place.</p>
+      <div class="auth-points"><div><span>✓</span><div><b>One secure account</b><small>Sign in with your email or Google.</small></div></div><div><span>✓</span><div><b>Your workspace, ready</b><small>Continue straight to your dashboard.</small></div></div></div>
+    </div>
+    <div class="auth-showcase-footer">Simple access. Clear control.</div>
+  </section>
+  <section class="auth-form-side">
+    <div class="auth-form-card">
+      <span class="auth-eyebrow" id="authKicker">WELCOME BACK</span>
+      <h2 id="title">Log in to your account</h2>
+      <p class="auth-subtitle" id="authSubtitle">Enter your details to continue to your workspace.</p>
+      <button class="google-auth" id="google" type="button"><span class="google-g">G</span> Continue with Google</button>
+      <div class="auth-divider"><span>or continue with email</span></div>
+      <label class="auth-label" for="fullName" id="nameLabel">Full name</label>
+      <input class="auth-input" id="fullName" type="text" autocomplete="name" placeholder="Your full name">
+      <label class="auth-label" for="em">Email address</label>
+      <input class="auth-input" id="em" type="email" autocomplete="email" placeholder="name@example.com">
+      <div class="auth-password-heading"><label class="auth-label" for="pw">Password</label><button class="text-action" id="forgot" type="button">Forgot password?</button></div>
+      <input class="auth-input" id="pw" type="password" autocomplete="current-password" placeholder="Enter your password">
+      <button class="auth-submit" id="go" type="button">Log in <span>→</span></button>
+      <p class="auth-note" id="note" aria-live="polite"></p>
+      <p class="auth-switch"><span id="switchPrompt">New to Ayodeezylogs?</span> <a id="switchAuth" href="#signup">Create an account</a></p>
+      <a class="auth-back" href="#home">← Back to home</a>
+    </div>
+    <p class="auth-legal">By continuing, you agree to use your account responsibly and keep your sign-in details private.</p>
   </section>
 </main>
 <main id="dash" class="hide dashboard-shell">
@@ -157,7 +215,7 @@ body.dashboard-mode #dash{display:grid}
 </main>
 <script>
 const $=i=>document.getElementById(i);
-function route(){let h=location.hash.slice(1);if(h=='dashboard'&&(!window.signedIn||!window.emailVerified)){h='login';history.replaceState(null,'','#login')}if(h=='verify'&&!window.otpChallengeReady){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',v=h=='verify',d=h=='dashboard';$('home').classList.toggle('hide',a||v||d);$('auth').classList.toggle('hide',!a);$('verify').classList.toggle('hide',!v);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';$('forgot').classList.toggle('hide',h!='login')}if(a||v||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
+function route(){let h=location.hash.slice(1);if(h=='dashboard'&&!window.signedIn){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);$('auth').classList.toggle('signup-mode',h=='signup');if(a){const signup=h=='signup';$('title').textContent=signup?'Create your account':'Log in to your account';$('go').innerHTML=signup?'Create account <span>→</span>':'Log in <span>→</span>';$('authKicker').textContent=signup?'GET STARTED':'WELCOME BACK';$('authSubtitle').textContent=signup?'Create your account to access your workspace.':'Enter your details to continue to your workspace.';$('switchPrompt').textContent=signup?'Already have an account?':'New to Ayodeezylogs?';$('switchAuth').textContent=signup?'Log in':'Create an account';$('switchAuth').href=signup?'#login':'#signup';$('pw').autocomplete=signup?'new-password':'current-password'}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
 onhashchange=route;route();
 </script>
 <script type="module" src="auth.js"></script>
