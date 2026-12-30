@@ -125,10 +125,7 @@ if (!firebaseConfig.apiKey) {
       $('verifyDot').className = 'verify-dot bad';
       $('verifyText').textContent = 'Email not verified';
       $('verifyHelp').textContent = 'Verify your email address before opening the dashboard.';
-      if (user) {
-        A.signOut(auth);
-        say('Please verify your email address before logging in.');
-      }
+      if (user) say('Please verify your email address before logging in.');
     }
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
