@@ -68,6 +68,35 @@ body.dashboard-mode #dash{display:grid}
 @media(max-width:560px){.dash-grid,.lower-grid{grid-template-columns:1fr}.welcome-panel{min-height:165px;padding:24px}.welcome-mark{font-size:5rem;padding:0}.dash-top h1{font-size:1.7rem}.support-card{align-items:flex-start;flex-direction:column}.dash-footer{flex-direction:column}.status-pill{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.dash-card,.side-link{transition:none}}
 
+
+/* Dedicated glass-style email verification screen */
+#verify.verify-page{position:relative;isolation:isolate;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:34px 20px;background:radial-gradient(ellipse at 15% 15%,#6f86ff55,transparent 38%),radial-gradient(ellipse at 88% 82%,#ff8b4b44,transparent 36%),linear-gradient(145deg,#080f3b,#111d57 55%,#263a7a);color:#fff}
+#verify.verify-page.hide{display:none}
+.verify-orb{position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+.orb-one{width:310px;height:310px;top:-125px;right:-75px;background:linear-gradient(135deg,#ffffff35,#8da7ff18);border:1px solid #ffffff25}
+.orb-two{width:230px;height:230px;bottom:-100px;left:-70px;background:linear-gradient(135deg,#ff9b5a55,#ffffff08);border:1px solid #ffffff20}
+.verify-card{width:min(100%,460px);padding:clamp(25px,6vw,42px);border:1px solid #ffffff45;border-radius:30px;background:linear-gradient(145deg,#ffffff25,#ffffff0c);box-shadow:0 28px 90px #02072270,inset 0 1px #ffffff40;-webkit-backdrop-filter:blur(26px) saturate(155%);backdrop-filter:blur(26px) saturate(155%)}
+.verify-brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-size:1.05rem;font-weight:800;color:#fff}
+.verify-brand-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#ffffffec;color:#101a50}
+.verify-symbol{width:58px;height:58px;margin:35px 0 20px;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:19px;background:#ffffff20;font-size:1.55rem;box-shadow:inset 0 1px #ffffff45}
+.verify-kicker{font-size:.68rem;font-weight:700;letter-spacing:.2em;color:#cbd5ff}
+.verify-card h1{margin:9px 0 12px;font-size:clamp(2rem,7vw,2.65rem);letter-spacing:-.04em}
+.verify-copy{margin:0 0 27px;color:#e0e6ff;font-size:1rem;line-height:1.55}
+.verify-label{display:block;margin-bottom:9px;font-size:.82rem;font-weight:700;color:#fff}
+.verify-input{width:100%;height:64px;margin:0 0 15px;padding:0 16px;border:1px solid #ffffff70;border-radius:16px;background:#ffffff1c;color:#fff;text-align:center;font:700 1.8rem/1 'Bricolage Grotesque';letter-spacing:.42em;outline:none;box-shadow:inset 0 2px 12px #02072220}
+.verify-input::placeholder{color:#ffffff70;letter-spacing:.42em}
+.verify-input:focus{border-color:#fff;box-shadow:0 0 0 4px #ffffff20,inset 0 2px 12px #02072220}
+.verify-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:15px;min-height:54px;border:0;border-radius:15px;background:#fff;color:#111b50;font:700 1rem 'Source Sans 3';cursor:pointer;box-shadow:0 10px 25px #02072235;transition:transform .2s,box-shadow .2s}
+.verify-submit:hover{transform:translateY(-2px);box-shadow:0 14px 30px #02072245}
+.verify-submit span{font-size:1.25rem}
+.verify-resend{display:block;margin:17px auto 0;padding:5px 8px;border:0;background:none;color:#fff;font:600 .9rem 'Source Sans 3';cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.verify-note{min-height:24px;margin:12px 0 0;color:#fff;text-align:center;font-size:.88rem}
+.verify-back{display:block;margin-top:10px;text-align:center;color:#dbe3ff;font-size:.88rem}
+.verify-foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:27px;padding-top:18px;border-top:1px solid #ffffff30;color:#d5dcfa;font-size:.76rem;text-align:center}
+.verify-lock{font-size:1rem}
+@media(max-width:480px){#verify.verify-page{padding:18px}.verify-card{border-radius:25px}.verify-symbol{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){.verify-submit{transition:none}}
+
 </style></head><body>
 <header><div class="w"><a class="logo" href="#home"><i></i>Ayodeezylogs</a><nav class="links"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a></nav><a href="#login">Log in</a><a class="btn" href="#signup">Sign up</a></div></header>
 <main id="home">
@@ -85,7 +114,24 @@ body.dashboard-mode #dash{display:grid}
 <section class="cta"><div class="w"><h2>Ready when you are</h2><a class="btn" href="#signup">Create account</a></div></section>
 <footer><div class="w"><div class="cols"><div><a class="logo" style="color:#fff"><i></i>Ayodeezylogs</a><p>Verification numbers, paid from one wallet.</p></div><div><b>Explore</b><a href="#apps">Apps</a><a href="#prices">Prices</a><a href="#faq">Questions</a></div><div><b>Account</b><a href="#signup">Sign up</a><a href="#login">Log in</a></div></div><small>Design preview. Prices and codes are samples.</small></div></footer>
 </main>
-<main id="auth" class="hide"><h2 id="title">Create account</h2><button class="btn ghost" id="google">Continue with Google</button><label for="em">Email</label><input id="em" type="email"><label for="pw">Password</label><input id="pw" type="password"><div id="codeWrap" class="hide"><label for="emailCode">Six-digit email code</label><input id="emailCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit code"></div><button class="btn hide" id="verifyCode" type="button">Verify email</button><button class="btn" id="go">Create account</button><button class="btn ghost" id="forgot" type="button">Forgot password?</button><button class="btn ghost hide" id="resend" type="button">Resend verification email</button><p id="note" aria-live="polite"></p><a href="#home">Back to home</a></main>
+<main id="auth" class="hide"><h2 id="title">Create account</h2><button class="btn ghost" id="google">Continue with Google</button><label for="em">Email</label><input id="em" type="email" autocomplete="email"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><button class="btn" id="go">Create account</button><button class="btn ghost" id="forgot" type="button">Forgot password?</button><p id="note" aria-live="polite"></p><a href="#home">Back to home</a></main>
+<main id="verify" class="hide verify-page">
+  <div class="verify-orb orb-one"></div><div class="verify-orb orb-two"></div>
+  <section class="verify-card" aria-labelledby="verifyTitle">
+    <a class="verify-brand" href="#home"><span class="verify-brand-mark">A</span> Ayodeezylogs</a>
+    <div class="verify-symbol" aria-hidden="true">✉</div>
+    <span class="verify-kicker">SECURITY CHECK</span>
+    <h1 id="verifyTitle">Verify it's you</h1>
+    <p class="verify-copy">We've sent a six-digit verification code to your email address. Enter it below to continue to your dashboard.</p>
+    <label class="verify-label" for="emailCode">6-digit verification code</label>
+    <input id="emailCode" class="verify-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" aria-describedby="verifyNote">
+    <button class="verify-submit" id="verifyCode" type="button">Verify and continue <span aria-hidden="true">→</span></button>
+    <button class="verify-resend" id="resend" type="button">Didn't receive a code? Resend</button>
+    <p id="verifyNote" class="verify-note" aria-live="polite"></p>
+    <a class="verify-back" href="#login">← Back to sign in</a>
+    <div class="verify-foot"><span class="verify-lock">▣</span> Your code expires in 10 minutes. Never share it.</div>
+  </section>
+</main>
 <main id="dash" class="hide dashboard-shell">
   <aside class="dash-sidebar">
     <a class="logo dash-brand" href="#dashboard"><i></i>Ayodeezylogs</a>
@@ -111,7 +157,7 @@ body.dashboard-mode #dash{display:grid}
 </main>
 <script>
 const $=i=>document.getElementById(i);
-function route(){let h=location.hash.slice(1);if(h=='dashboard'&&(!window.signedIn||!window.emailVerified)){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';$('forgot').classList.toggle('hide',h!='login')}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
+function route(){let h=location.hash.slice(1);if(h=='dashboard'&&(!window.signedIn||!window.emailVerified)){h='login';history.replaceState(null,'','#login')}if(h=='verify'&&!window.otpChallengeReady){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',v=h=='verify',d=h=='dashboard';$('home').classList.toggle('hide',a||v||d);$('auth').classList.toggle('hide',!a);$('verify').classList.toggle('hide',!v);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';$('forgot').classList.toggle('hide',h!='login')}if(a||v||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
 onhashchange=route;route();
 </script>
 <script type="module" src="auth.js"></script>
