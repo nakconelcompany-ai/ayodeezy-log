@@ -5,6 +5,11 @@ export default async function handler(req, res) {
   try {
     const user = await verifyIdToken(req);
     if (!user.email) return json(res, 400, { error: "An email address is required." });
+
+    const apiKey = process.env.RESEND_API_KEY;
+    const sender = process.env.RESEND_FROM_EMAIL;
+    if (!apiKey || !sender) throw new Error("Resend is not configured");
+
     const db = sql();
     const code = newCode();
     const codeHash = hashCode(user.uid, code);
@@ -15,25 +20,35 @@ export default async function handler(req, res) {
       RETURNING id`;
     const challengeId = String(inserted[0].id);
 
-    const apiKey = process.env.BREVO_API_KEY;
-    const sender = process.env.BREVO_SENDER_EMAIL;
-    if (!apiKey || !sender) throw new Error("Brevo is not configured");
-    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+      headers: {
+        "authorization": `Bearer ${apiKey}`,
+        "content-type": "application/json"
+      },
       body: JSON.stringify({
-        sender: { name: process.env.BREVO_SENDER_NAME || "Ayodeezylogs", email: sender },
-        to: [{ email: user.email }],
+        from: sender,
+        to: [user.email],
         subject: "Your Ayodeezylogs verification code",
-        textContent: `Your verification code is ${code}. It expires in 10 minutes. If you did not request this, you can ignore this email.`,
-        htmlContent: `<p>Your Ayodeezylogs verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>This code expires in 10 minutes. Do not share it with anyone.</p>`
+        text: `Your verification code is ${code}. It expires in 10 minutes. If you did not request this, you can ignore this email.`,
+        html: `<p>Your Ayodeezylogs verification code is:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">${code}</p><p>This code expires in 10 minutes. Do not share it with anyone.</p>`
       })
     });
+
     if (!response.ok) {
       const details = await response.text();
-      console.error("Brevo rejected email:", response.status, details.slice(0, 1000));
-      throw new Error("Brevo email delivery failed");
+      console.error("Resend rejected email:", response.status, details.slice(0, 1000));
+      throw new Error("Resend email request failed");
     }
-    return json(res, 200, { ok: true, challengeId, message: "A six-digit verification code has been sent." });
-  } catch (error) { return errorResponse(res, error); }
+
+    const result = await response.json();
+    console.info("Resend accepted verification email:", result.id);
+    return json(res, 200, {
+      ok: true,
+      challengeId,
+      message: "A six-digit verification code has been sent."
+    });
+  } catch (error) {
+    return errorResponse(res, error);
+  }
 }
