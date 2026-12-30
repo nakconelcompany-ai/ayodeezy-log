@@ -52,9 +52,9 @@ if (!firebaseConfig.apiKey) {
   buttons.forEach(b => b.onclick = () => say('Sign-in is not connected yet.'));
 } else {
   const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
-  const { initializeApp } = await import(base + 'firebase-app.js');
+  const appApi = await import(base + 'firebase-app.js');
   authApi = await import(base + 'firebase-auth.js');
-  auth = authApi.getAuth(authApi.initializeApp(firebaseConfig));
+  auth = authApi.getAuth(appApi.initializeApp(firebaseConfig));
 
   const run = async task => {
     buttons.forEach(b => b.disabled = true);
