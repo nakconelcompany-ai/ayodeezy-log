@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayodeezylogs</title>
+<meta name="claude:search" content="A design preview of a website selling verification numbers. It has a header, a hero with an animated message phone, app list, steps, sample prices, questions, footer and sign-up screens. Navy and orange.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a1250;--deep:#070d3d;--o:#ff6b00;--lime:#c6ff3d;--bg:#fff;--soft:#f6f4f0;--ink:#14213D;--mute:#566079;--line:#e4e0d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f182d;--soft:#16213c;--ink:#f2efe8;--mute:#aab3c8;--line:#2a3756;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f182d;--soft:#16213c;--ink:#f2efe8;--mute:#aab3c8;--line:#2a3756;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:20}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.5rem,8vw,4rem);font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(1.8rem,5vw,2.4rem);margin-bottom:24px}
+.w{max-width:1080px;margin:auto;padding:0 22px}a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--deep);color:#fff;z-index:10;border-bottom:1px solid #ffffff1c}
+header .w{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font-size:1.25rem;display:flex;align-items:center;gap:9px;margin-right:auto}.logo i{width:28px;height:28px;border-radius:8px 8px 8px 2px;background:var(--o)}
+.links{display:none;gap:28px}
+.btn{display:inline-block;background:var(--o);color:var(--deep);font-weight:600;border:0;border-radius:8px;padding:12px 20px;font-family:inherit;font-size:1rem;cursor:pointer;text-align:center}
+.ghost{background:none;color:inherit;border:1px solid #8a93aa}
+.hero{background:var(--deep);color:#fff;padding:56px 0 72px;overflow:hidden}
+.hero p{font-size:1.15rem;color:#c3cbe0;max-width:30em}.acts{display:flex;gap:12px;flex-wrap:wrap}
+.phone{width:min(300px,100%);margin:48px auto 0;background:#f6f4f0;color:#14213D;border:10px solid #273556;border-radius:40px;padding:18px 14px 28px;min-height:420px}
+.phone h3{font-size:1rem;text-align:center;margin-bottom:18px}
+.msg{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;border:1px solid #e4e0d8;animation:in .5s both}
+.msg b{display:flex;gap:8px;align-items:center}.msg b i{width:10px;height:10px;border-radius:50%;background:var(--c)}.msg strong{font-size:1.5rem;letter-spacing:.12em}
+.msg:nth-child(3){animation-delay:.9s}.msg:nth-child(4){animation-delay:1.8s}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}@media(prefers-reduced-motion:reduce){.msg{animation:none}html{scroll-behavior:auto}}
+section{padding:68px 0}.soft{background:var(--soft)}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.apps div{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:600}
+.apps i{width:36px;height:36px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;font-style:normal}
+.steps{counter-reset:s;display:grid;gap:28px}.steps div{counter-increment:s;border-top:3px solid var(--o);padding-top:14px}.steps h3::before{content:counter(s) ". "}.steps p,.why p{color:var(--mute);margin:8px 0 0}
+table{width:100%;border-collapse:collapse;background:var(--bg);border-radius:12px;overflow:hidden}th,td{padding:14px;text-align:left;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+.why{display:grid;gap:24px}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{font-weight:600;font-size:1.1rem;cursor:pointer}
+.cta{background:var(--o);color:var(--deep);text-align:center}.cta .btn{background:var(--deep);color:#fff}
+footer{background:var(--deep);color:#c3cbe0;padding:48px 0 28px}footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}footer b{color:#fff;display:block;margin-bottom:8px}footer a{display:block;padding:4px 0}footer small{display:block;border-top:1px solid #ffffff22;margin-top:32px;padding-top:18px}
+#auth{max-width:420px;margin:auto;padding:40px 22px}#auth input,#auth .btn{width:100%;margin-bottom:14px;font:inherit}input{padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.hide{display:none}
+@media(min-width:800px){.links{display:flex}.split{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:48px}.phone{margin-top:0}.apps{grid-template-columns:repeat(3,1fr)}.steps,.why{grid-template-columns:repeat(3,1fr)}footer .cols{grid-template-columns:2fr 1fr 1fr}}
+.hero{background:var(--deep) linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/36px 36px;background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:36px 36px}.phone{box-shadow:14px 14px 0 var(--o);transform:rotate(2deg);border-color:#1d2a7a}.msg{border-left:6px solid var(--c)}h1::after{content:"";display:block;width:120px;height:10px;background:var(--lime);margin-top:18px;transform:skewX(-30deg)}.hero p{color:#e3e7ff}.btn{box-shadow:4px 4px 0 #00000055}.btn:active{transform:translate(3px,3px);box-shadow:none}.apps div{background:var(--c);color:#fff;border:0;box-shadow:5px 5px 0 var(--deep)}.apps i{background:#fff;color:var(--c)}.steps div{background:var(--soft);border-top-width:8px;border-radius:12px;padding:20px}.why div{background:var(--deep);color:#fff;border-radius:14px;padding:24px;border-bottom:6px solid var(--lime)}.why p{color:#d5daf5}th{background:var(--deep);color:#fff}td:last-child{color:var(--o);font-weight:600;font-size:1.15rem}
+.hero{position:relative;background-image:none}.hero::before,.hero::after{content:"";position:absolute;border-radius:50%}.hero::before{width:260px;height:260px;background:var(--o);right:-70px;bottom:40px}.hero::after{width:170px;height:170px;background:#2740e0;left:-60px;top:230px}.hero .w{position:relative;z-index:1}
+h1::after,.apps div,.btn{box-shadow:none}h1::after{display:none}
+.phone{transform:none;box-shadow:0 24px 50px #0006;background:#ffffff1f;border:1px solid #ffffff55;color:#fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}.msg{background:#ffffff26;border-color:#ffffff40;border-left-width:4px}
+header{background:#070d3db3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hero .ghost{background:#ffffff1a;border-color:#ffffff55;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.apps div{background:var(--bg);color:var(--ink);border:1px solid var(--line)}.apps i{background:var(--c);color:#fff}
+.why{gap:0}.why div{background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0}.why p{color:var(--mute)}@media(min-width:800px){.why{gap:28px}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#home"><i></i>Ayodeezylogs</a><nav class="links"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a></nav><a href="#login">Log in</a><a class="btn" href="#signup">Sign up</a></div></header>
+<main id="home">
+<div class="hero"><div class="w split"><div><h1>Get your verification code in seconds.</h1><p>Pick a country, pay from your wallet, and your code shows right here. No code, no charge.</p><div class="acts"><a class="btn" href="#signup">Create account</a><a class="btn ghost" href="#prices">See prices</a></div></div>
+<div class="phone" aria-label="Sample messages"><h3>Sample inbox</h3>
+<div class="msg" style="--c:#25a55a"><b><i></i>WhatsApp</b><strong>482915</strong></div>
+<div class="msg" style="--c:#2b8fd6"><b><i></i>Telegram</b><strong>70364</strong></div>
+<div class="msg" style="--c:#c2367a"><b><i></i>Instagram</b><strong>158227</strong></div></div></div></div>
+<section id="apps" class="soft"><div class="w"><h2>Codes for the apps you use</h2><div class="apps">
+<div><i style="--c:#25a55a">W</i>WhatsApp</div><div><i style="--c:#2b8fd6">T</i>Telegram</div><div><i style="--c:#c2367a">I</i>Instagram</div><div><i style="--c:#3564c9">F</i>Facebook</div><div><i style="--c:#444">T</i>TikTok</div><div><i style="--c:#d14a3a">G</i>Gmail</div></div></div></section>
+<section id="how"><div class="w"><h2>How it works</h2><div class="steps"><div><h3>Fund your wallet</h3><p>Send money by bank transfer.</p></div><div><h3>Choose a number</h3><p>Pick the app and country, and see the price first.</p></div><div><h3>Get your code</h3><p>Enter the number in the app. The code appears on your order page.</p></div></div></div></section>
+<section id="prices" class="soft"><div class="w"><h2>Sample prices</h2><table><tr><th>App</th><th>Country</th><th>Price</th></tr><tr><td>WhatsApp</td><td>United States</td><td>₦900</td></tr><tr><td>WhatsApp</td><td>Canada</td><td>₦990</td></tr><tr><td>Telegram</td><td>United Kingdom</td><td>₦910</td></tr><tr><td>Instagram</td><td>United States</td><td>₦300</td></tr></table></div></section>
+<section><div class="w"><h2>Why buy here</h2><div class="why"><div><h3>Code or refund</h3><p>If nothing arrives in time, the money returns to your wallet.</p></div><div><h3>Price before you pay</h3><p>You see the exact charge first.</p></div><div><h3>PIN on your wallet</h3><p>Nobody spends your balance without it.</p></div></div></div></section>
+<section id="faq" class="soft"><div class="w"><h2>Questions</h2><details><summary>How fast does the code come?</summary><p>It depends on the app and country. If it does not arrive in time, you get your money back.</p></details><details><summary>Can I use the number again?</summary><p>No. Treat it as temporary, and do not use it for an account you cannot afford to lose.</p></details><details><summary>How do I fund my wallet?</summary><p>By bank transfer.</p></details></div></section>
+<section class="cta"><div class="w"><h2>Ready when you are</h2><a class="btn" href="#signup">Create account</a></div></section>
+<footer><div class="w"><div class="cols"><div><a class="logo" style="color:#fff"><i></i>Ayodeezylogs</a><p>Verification numbers, paid from one wallet.</p></div><div><b>Explore</b><a href="#apps">Apps</a><a href="#prices">Prices</a><a href="#faq">Questions</a></div><div><b>Account</b><a href="#signup">Sign up</a><a href="#login">Log in</a></div></div><small>Design preview. Prices and codes are samples.</small></div></footer>
+</main>
+<main id="auth" class="hide"><h2 id="title">Create account</h2><button class="btn ghost" id="google">Continue with Google</button><label for="em">Email</label><input id="em" type="email"><label for="pw">Password</label><input id="pw" type="password"><button class="btn" id="go">Create account</button><p id="note" aria-live="polite">Preview only. Nothing you type is sent or saved.</p><a href="#home">Back to home</a></main>
+<script>
+const $=i=>document.getElementById(i);
+function route(){const h=location.hash.slice(1),a=h=='signup'||h=='login';$('home').classList.toggle('hide',a);$('auth').classList.toggle('hide',!a);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';scrollTo(0,0)}else if(h&&$(h))$(h).scrollIntoView()}
+onhashchange=route;route();
+$('go').onclick=$('google').onclick=()=>$('note').textContent='Firebase sign-in will work here once it is connected.';
+</script>
+</body></html>
