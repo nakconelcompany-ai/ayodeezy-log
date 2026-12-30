@@ -65,11 +65,12 @@ header{background:#070d3db3;-webkit-backdrop-filter:blur(14px);backdrop-filter:b
 <section class="cta"><div class="w"><h2>Ready when you are</h2><a class="btn" href="#signup">Create account</a></div></section>
 <footer><div class="w"><div class="cols"><div><a class="logo" style="color:#fff"><i></i>Ayodeezylogs</a><p>Verification numbers, paid from one wallet.</p></div><div><b>Explore</b><a href="#apps">Apps</a><a href="#prices">Prices</a><a href="#faq">Questions</a></div><div><b>Account</b><a href="#signup">Sign up</a><a href="#login">Log in</a></div></div><small>Design preview. Prices and codes are samples.</small></div></footer>
 </main>
-<main id="auth" class="hide"><h2 id="title">Create account</h2><button class="btn ghost" id="google">Continue with Google</button><label for="em">Email</label><input id="em" type="email"><label for="pw">Password</label><input id="pw" type="password"><button class="btn" id="go">Create account</button><p id="note" aria-live="polite">Preview only. Nothing you type is sent or saved.</p><a href="#home">Back to home</a></main>
+<main id="auth" class="hide"><h2 id="title">Create account</h2><button class="btn ghost" id="google">Continue with Google</button><label for="em">Email</label><input id="em" type="email"><label for="pw">Password</label><input id="pw" type="password"><button class="btn" id="go">Create account</button><button class="btn ghost" id="forgot" type="button">Forgot password?</button><p id="note" aria-live="polite"></p><a href="#home">Back to home</a></main>
+<main id="dash" class="hide w" style="padding-top:40px;padding-bottom:80px"><h2>Your dashboard</h2><p id="who"></p><p>Wallet balance: <strong>₦0</strong></p><p>Numbers are coming soon.</p><button class="btn" id="out">Log out</button></main>
 <script>
 const $=i=>document.getElementById(i);
-function route(){const h=location.hash.slice(1),a=h=='signup'||h=='login';$('home').classList.toggle('hide',a);$('auth').classList.toggle('hide',!a);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';scrollTo(0,0)}else if(h&&$(h))$(h).scrollIntoView()}
+function route(){let h=location.hash.slice(1);if(h=='dashboard'&&!window.signedIn){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';$('forgot').classList.toggle('hide',h!='login')}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
 onhashchange=route;route();
-$('go').onclick=$('google').onclick=()=>$('note').textContent='Firebase sign-in will work here once it is connected.';
 </script>
+<script type="module" src="auth.js"></script>
 </body></html>
