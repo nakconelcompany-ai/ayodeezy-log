@@ -30,7 +30,8 @@ export default async function handler(req, res) {
       })
     });
     if (!response.ok) {
-      console.error("Brevo rejected email:", response.status);
+      const details = await response.text();
+      console.error("Brevo rejected email:", response.status, details.slice(0, 1000));
       throw new Error("Brevo email delivery failed");
     }
     return json(res, 200, { ok: true, challengeId, message: "A six-digit verification code has been sent." });
