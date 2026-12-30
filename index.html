@@ -50,6 +50,7 @@ header{background:#070d3db3;-webkit-backdrop-filter:blur(14px);backdrop-filter:b
 .why{gap:0}.why div{background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0}.why p{color:var(--mute)}@media(min-width:800px){.why{gap:28px}}
 
 /* Account dashboard */
+.dashboard-shell.hide{display:none}
 .dashboard-shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--soft);color:var(--ink)}
 .dash-sidebar{position:sticky;top:0;height:100vh;background:var(--deep);color:#fff;padding:28px 18px;display:flex;flex-direction:column;z-index:5}
 .dash-brand{margin:0 0 58px 8px;color:#fff}.side-label,.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.16em;color:var(--mute)}
@@ -101,7 +102,7 @@ header{background:#070d3db3;-webkit-backdrop-filter:blur(14px);backdrop-filter:b
       <article class="dash-card account-card" id="account"><div class="card-heading"><span class="card-icon purple">◎</span><span>Account details</span></div><span class="field-label">EMAIL ADDRESS</span><b class="email-value" id="who">—</b><span class="field-label second-label">ACCOUNT TYPE</span><b>Personal account</b></article>
       <article class="dash-card" id="security"><div class="card-heading"><span class="card-icon green">⌑</span><span>Security</span></div><h3>Your account, protected.</h3><p class="card-note">Use a unique password and keep your sign-in details private. We’ll show additional security options here as they become available.</p><span class="security-tag">Firebase Authentication</span></article>
     </section>
-    <section class="lower-grid"><article class="dash-card support-card" id="support"><div><span class="eyebrow">NEED A HAND?</span><h3>We’re here to help.</h3><p class="card-note">For account or sign-in questions, contact the support team.</p></div><a class="support-link" href="mailto:support@ayodeezy-log.vercel.app">Contact support <span>↗</span></a></article><article class="dash-card settings-card"><div><span class="eyebrow">PREFERENCES</span><h3>Make it yours.</h3><p class="card-note">Switch between light and dark appearance.</p><button id="themeToggle2" class="preference-btn" type="button">Change appearance <span>◐</span></button></article></section>
+    <section class="lower-grid"><article class="dash-card support-card" id="support"><div><span class="eyebrow">NEED A HAND?</span><h3>We’re here to help.</h3><p class="card-note">For account or sign-in questions, contact the support team.</p></div><span class="support-link">Support contact details will be added before launch.</span></article><article class="dash-card settings-card"><div><span class="eyebrow">PREFERENCES</span><h3>Make it yours.</h3><p class="card-note">Switch between light and dark appearance.</p><button id="themeToggle2" class="preference-btn" type="button">Change appearance <span>◐</span></button></article></section>
     <footer class="dash-footer"><span>Ayodeezylogs · Account centre</span><span>Keep your account details safe.</span></footer>
   </div>
 </main>
