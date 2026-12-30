@@ -1,4 +1,4 @@
-import { sql, verifyIdToken, hashCode, adminAuth, json, method, errorResponse } from "../../../lib/server.js";
+import { sql, verifyIdToken, codeMatches, adminAuth, json, method, errorResponse } from "../../../lib/server.js";
 
 export default async function handler(req, res) {
   if (!method(req, res)) return;
@@ -15,8 +15,7 @@ export default async function handler(req, res) {
       return json(res, 400, { error: "That code has expired. Request a new one." });
     }
     if (record.attempts >= 5) return json(res, 429, { error: "Too many incorrect attempts. Request a new code." });
-    const expected = hashCode(user.uid, code);
-    if (expected !== record.code_hash) {
+    if (!codeMatches(user.uid, code, record.code_hash)) {
       await db`UPDATE email_verification_codes SET attempts = attempts + 1 WHERE id = ${record.id}`;
       return json(res, 400, { error: "The code is incorrect." });
     }
