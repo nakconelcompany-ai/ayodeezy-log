@@ -49,6 +49,9 @@ header{background:#070d3db3;-webkit-backdrop-filter:blur(14px);backdrop-filter:b
 .apps div{background:var(--bg);color:var(--ink);border:1px solid var(--line)}.apps i{background:var(--c);color:#fff}
 .why{gap:0}.why div{background:none;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:20px 0}.why p{color:var(--mute)}@media(min-width:800px){.why{gap:28px}}
 
+body.dashboard-mode #home>header{display:none}
+body.dashboard-mode #home{display:none}
+body.dashboard-mode #dash{display:grid}
 /* Account dashboard */
 .dashboard-shell.hide{display:none}
 .dashboard-shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);background:var(--soft);color:var(--ink)}
@@ -108,7 +111,7 @@ header{background:#070d3db3;-webkit-backdrop-filter:blur(14px);backdrop-filter:b
 </main>
 <script>
 const $=i=>document.getElementById(i);
-function route(){let h=location.hash.slice(1);if(h=='dashboard'&&(!window.signedIn||!window.emailVerified)){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';$('forgot').classList.toggle('hide',h!='login')}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
+function route(){let h=location.hash.slice(1);if(h=='dashboard'&&(!window.signedIn||!window.emailVerified)){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);if(a){$('title').textContent=$('go').textContent=h=='login'?'Log in':'Create account';$('forgot').classList.toggle('hide',h!='login')}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
 onhashchange=route;route();
 </script>
 <script type="module" src="auth.js"></script>
