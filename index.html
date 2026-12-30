@@ -141,6 +141,27 @@ body.dashboard-mode #dash{display:grid}
 .auth-page.signup-mode #forgot{display:none}
 @media(max-width:850px){.auth-page{grid-template-columns:1fr}.auth-showcase{min-height:auto;padding:28px 26px 36px}.auth-showcase-copy{margin:48px 0 20px}.auth-showcase h1{font-size:2.7rem}.auth-points{margin-top:25px;gap:15px}.auth-showcase-footer{display:none}.auth-form-side{padding:42px 24px 55px}}
 @media(max-width:480px){.auth-showcase{padding:24px 22px 30px}.auth-showcase-copy{margin:35px 0 12px}.auth-showcase h1{font-size:2.25rem}.auth-form-side{padding:34px 22px 45px}.auth-form-card h2{font-size:1.75rem}}
+
+/* Authentication layout and visibility corrections */
+#auth.auth-page{width:100%;max-width:none;min-height:100svh;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#auth.auth-page.hide,#dash.dashboard-shell.hide,#home.hide{display:none!important}
+body.auth-mode>header,body.dashboard-mode>header{display:none}
+.auth-showcase,.auth-form-side{min-width:0}
+.auth-showcase{min-height:100svh}
+.auth-form-side{min-height:100svh;min-width:0}
+.auth-form-card{min-width:0}
+.auth-input{display:block;max-width:100%}
+@media(max-width:850px){
+ #auth.auth-page{grid-template-columns:minmax(0,1fr)}
+ #auth .auth-showcase{min-height:auto}
+ #auth .auth-form-side{min-height:auto}
+}
+@media(max-width:480px){
+ #auth .auth-showcase{padding:22px 20px 26px}
+ #auth .auth-form-side{padding:30px 20px 38px}
+ #auth .auth-form-card{width:100%}
+}
+
 </style></head><body>
 <header><div class="w"><a class="logo" href="#home"><i></i>Ayodeezylogs</a><nav class="links"><a href="#apps">Apps</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#faq">Questions</a></nav><a href="#login">Log in</a><a class="btn" href="#signup">Sign up</a></div></header>
 <main id="home">
@@ -215,7 +236,7 @@ body.dashboard-mode #dash{display:grid}
 </main>
 <script>
 const $=i=>document.getElementById(i);
-function route(){let h=location.hash.slice(1);if(h=='dashboard'&&!window.signedIn){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);$('auth').classList.toggle('signup-mode',h=='signup');if(a){const signup=h=='signup';$('title').textContent=signup?'Create your account':'Log in to your account';$('go').innerHTML=signup?'Create account <span>→</span>':'Log in <span>→</span>';$('authKicker').textContent=signup?'GET STARTED':'WELCOME BACK';$('authSubtitle').textContent=signup?'Create your account to access your workspace.':'Enter your details to continue to your workspace.';$('switchPrompt').textContent=signup?'Already have an account?':'New to Ayodeezylogs?';$('switchAuth').textContent=signup?'Log in':'Create an account';$('switchAuth').href=signup?'#login':'#signup';$('pw').autocomplete=signup?'new-password':'current-password'}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
+function route(){let h=location.hash.slice(1);if(h=='dashboard'&&!window.signedIn){h='login';history.replaceState(null,'','#login')}const a=h=='signup'||h=='login',d=h=='dashboard';$('home').classList.toggle('hide',a||d);$('auth').classList.toggle('hide',!a);$('dash').classList.toggle('hide',!d);document.body.classList.toggle('dashboard-mode',d);document.body.classList.toggle('auth-mode',a);$('auth').classList.toggle('signup-mode',h=='signup');if(a){const signup=h=='signup';$('title').textContent=signup?'Create your account':'Log in to your account';$('go').innerHTML=signup?'Create account <span>→</span>':'Log in <span>→</span>';$('authKicker').textContent=signup?'GET STARTED':'WELCOME BACK';$('authSubtitle').textContent=signup?'Create your account to access your workspace.':'Enter your details to continue to your workspace.';$('switchPrompt').textContent=signup?'Already have an account?':'New to Ayodeezylogs?';$('switchAuth').textContent=signup?'Log in':'Create an account';$('switchAuth').href=signup?'#login':'#signup';$('pw').autocomplete=signup?'new-password':'current-password'}if(a||d)scrollTo(0,0);else if(h&&$(h))$(h).scrollIntoView()}
 onhashchange=route;route();
 </script>
 <script type="module" src="auth.js"></script>
