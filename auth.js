@@ -1,19 +1,17 @@
 import { firebaseConfig } from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
-const say = text => { const target = location.hash === '#verify' ? $('verifyNote') : $('note'); if (target) target.textContent = text; };
+const say = message => { const target = $('note'); if (target) target.textContent = message; };
 const messages = {
   'auth/email-already-in-use': 'That email already has an account. Log in instead.',
   'auth/invalid-email': 'Enter a valid email address.',
   'auth/invalid-credential': 'Wrong email or password.',
   'auth/weak-password': 'Use at least 8 characters.',
-  'auth/too-many-requests': 'Too many tries. Wait a little and try again.',
+  'auth/too-many-requests': 'Too many attempts. Wait a little and try again.',
   'auth/popup-closed-by-user': 'Google sign-in was closed.',
   'auth/unauthorized-domain': 'This web address is not yet allowed in Firebase.'
 };
-const buttons = ['go', 'google', 'forgot', 'resend', 'verifyCode'].map($);
-let pendingVerification = false;
-let currentChallengeId = null;
+const buttons = ['go', 'google', 'forgot'].map($);
 let authApi, auth;
 
 async function api(path, token, body = {}) {
@@ -27,27 +25,17 @@ async function api(path, token, body = {}) {
   if (!response.ok) throw new Error(data.error || 'The request could not be completed.');
   return data;
 }
+
 async function establishSession(user) {
-  if (!currentChallengeId) throw new Error('Complete the email verification step first.');
   const token = await user.getIdToken(true);
-  await api('/api/auth/session/login', token, { challengeId: currentChallengeId });
-  currentChallengeId = null;
-  window.otpChallengeReady = false;
+  await api('/api/auth/session/login', token);
   window.signedIn = true;
   window.emailVerified = true;
   location.hash = 'dashboard';
 }
-async function requestCode(user) {
-  const result = await api('/api/auth/verification/request', await user.getIdToken(true));
-  if (!result.challengeId) throw new Error('The verification request did not return a challenge. Please try again.');
-  currentChallengeId = result.challengeId;
-  window.otpChallengeReady = true;
-  location.hash = 'verify';
-  say('A six-digit code has been sent. Check your inbox and spam folder.');
-}
 
 if (!firebaseConfig.apiKey) {
-  buttons.forEach(b => b.onclick = () => say('Sign-in is not connected yet.'));
+  buttons.forEach(button => button.onclick = () => say('Sign-in is not connected yet.'));
 } else {
   const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
   const appApi = await import(base + 'firebase-app.js');
@@ -55,53 +43,41 @@ if (!firebaseConfig.apiKey) {
   auth = authApi.getAuth(appApi.initializeApp(firebaseConfig));
 
   const run = async task => {
-    buttons.forEach(b => b.disabled = true);
+    buttons.forEach(button => button.disabled = true);
     say('Please wait…');
     try { await task(); }
-    catch (e) { say(messages[e.code] || e.message || 'Something went wrong. Try again.'); }
-    finally { buttons.forEach(b => b.disabled = false); }
+    catch (error) { say(messages[error.code] || error.message || 'Something went wrong. Try again.'); }
+    finally { buttons.forEach(button => button.disabled = false); }
   };
 
   $('go').onclick = () => run(async () => {
-    const email = $('em').value.trim(), password = $('pw').value;
+    const email = $('em').value.trim();
+    const password = $('pw').value;
+    const signup = location.hash === '#signup';
     if (!email || !password) return say('Enter your email address and password.');
-    if (location.hash === '#signup') {
+    if (signup) {
+      const name = $('fullName').value.trim();
+      if (!name) return say('Enter your full name.');
       if (password.length < 8) return say('Use at least 8 characters.');
       const credential = await authApi.createUserWithEmailAndPassword(auth, email, password);
-      await requestCode(credential.user);
-      $('pw').value = '';
+      await authApi.updateProfile(credential.user, { displayName: name });
+      await establishSession(credential.user);
       return;
     }
     const credential = await authApi.signInWithEmailAndPassword(auth, email, password);
-    await requestCode(credential.user);
-  });
-
-  $('verifyCode').onclick = () => run(async () => {
-    const code = $('emailCode').value.trim();
-    if (!/^\d{6}$/.test(code)) return say('Enter the six-digit code from your email.');
-    const user = auth.currentUser;
-    if (!user) return say('Please log in again to verify your email.');
-    await api('/api/auth/verification/confirm', await user.getIdToken(true), { code, challengeId: currentChallengeId });
-    await user.reload();
-    await establishSession(auth.currentUser);
+    await establishSession(credential.user);
   });
 
   $('google').onclick = () => run(async () => {
     const credential = await authApi.signInWithPopup(auth, new authApi.GoogleAuthProvider());
-    await requestCode(credential.user);
-  });
-
-  $('resend').onclick = () => run(async () => {
-    const user = auth.currentUser;
-    if (!user) return say('Please log in again before requesting another code.');
-    await requestCode(user);
+    await establishSession(credential.user);
   });
 
   $('forgot').onclick = () => run(async () => {
     const email = $('em').value.trim();
     if (!email) return say('Enter your email address first.');
     await authApi.sendPasswordResetEmail(auth, email);
-    say('If that email has an account, a reset link is on its way.');
+    say('If that email has an account, a password reset link is on its way.');
   });
 
   $('out').onclick = () => run(async () => {
@@ -109,8 +85,6 @@ if (!firebaseConfig.apiKey) {
     await authApi.signOut(auth);
     window.signedIn = false;
     window.emailVerified = false;
-    currentChallengeId = null;
-    window.otpChallengeReady = false;
     location.hash = 'login';
   });
 
