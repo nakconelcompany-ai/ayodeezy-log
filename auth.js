@@ -13,6 +13,7 @@ const messages = {
 };
 const buttons = ['go', 'google', 'forgot', 'resend', 'verifyCode'].map($);
 let pendingVerification = false;
+let currentChallengeId = null;
 let authApi, auth;
 
 function showCode(show) {
@@ -36,14 +37,17 @@ async function api(path, token, body = {}) {
   return data;
 }
 async function establishSession(user) {
+  if (!currentChallengeId) throw new Error('Complete the email verification step first.');
   const token = await user.getIdToken(true);
-  await api('/api/auth/session/login', token);
+  await api('/api/auth/session/login', token, { challengeId: currentChallengeId });
+  currentChallengeId = null;
   window.signedIn = true;
   window.emailVerified = true;
   location.hash = 'dashboard';
 }
 async function requestCode(user) {
-  await api('/api/auth/verification/request', await user.getIdToken(true));
+  const result = await api('/api/auth/verification/request', await user.getIdToken(true));
+  currentChallengeId = result.challengeId;
   showCode(true);
   say('We sent a six-digit code to your email. It expires in 10 minutes.');
 }
@@ -75,11 +79,7 @@ if (!firebaseConfig.apiKey) {
       return;
     }
     const credential = await authApi.signInWithEmailAndPassword(auth, email, password);
-    if (!credential.user.emailVerified) {
-      await requestCode(credential.user);
-      return;
-    }
-    await establishSession(credential.user);
+    await requestCode(credential.user);
   });
 
   $('verifyCode').onclick = () => run(async () => {
@@ -87,7 +87,7 @@ if (!firebaseConfig.apiKey) {
     if (!/^\d{6}$/.test(code)) return say('Enter the six-digit code from your email.');
     const user = auth.currentUser;
     if (!user) return say('Please log in again to verify your email.');
-    await api('/api/auth/verification/confirm', await user.getIdToken(true), { code });
+    await api('/api/auth/verification/confirm', await user.getIdToken(true), { code, challengeId: currentChallengeId });
     await user.reload();
     await establishSession(auth.currentUser);
   });
@@ -119,6 +119,7 @@ if (!firebaseConfig.apiKey) {
     await authApi.signOut(auth);
     window.signedIn = false;
     window.emailVerified = false;
+    currentChallengeId = null;
     showCode(false);
     location.hash = 'login';
   });
@@ -135,29 +136,14 @@ if (!firebaseConfig.apiKey) {
   $('themeToggle').onclick = toggleTheme;
   $('themeToggle2').onclick = toggleTheme;
 
-  authApi.onAuthStateChanged(auth, async user => {
-    window.signedIn = false;
-    window.emailVerified = !!user?.emailVerified;
-    if (user?.emailVerified) {
+  authApi.onAuthStateChanged(auth, user => {
+    if (user) {
       $('who').textContent = user.email || 'Email not available';
       $('sideEmail').textContent = user.email || 'Your account';
       const initial = (user.email || 'A').trim().charAt(0).toUpperCase();
       $('avatarInitial').textContent = initial;
       $('topInitial').textContent = initial;
-      $('verifyDot').className = 'verify-dot good';
-      $('verifyText').textContent = 'Email verified';
-      $('verifyHelp').textContent = 'Your email address has been confirmed.';
       $('pw').value = '';
-      if (['#login', '#signup', '#dashboard'].includes(location.hash)) {
-        try { await establishSession(user); }
-        catch (error) { say(error.message || 'Could not create a secure session.'); }
-      }
-    } else {
-      $('verifyDot').className = 'verify-dot bad';
-      $('verifyText').textContent = 'Email not verified';
-      $('verifyHelp').textContent = 'Verify your email address before opening the dashboard.';
-      if (user && location.hash === '#dashboard') location.hash = 'login';
     }
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
 }
