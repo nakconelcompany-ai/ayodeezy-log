@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS email_verification_codes (
   expires_at TIMESTAMPTZ NOT NULL,
   attempts INTEGER NOT NULL DEFAULT 0 CHECK (attempts >= 0 AND attempts <= 5),
   consumed BOOLEAN NOT NULL DEFAULT FALSE,
+  verified_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -21,3 +22,5 @@ CREATE INDEX IF NOT EXISTS email_verification_codes_user_created_idx
   ON email_verification_codes (firebase_uid, created_at DESC);
 CREATE INDEX IF NOT EXISTS email_verification_codes_expiry_idx
   ON email_verification_codes (expires_at);
+
+ALTER TABLE email_verification_codes ADD COLUMN IF NOT EXISTS verified_at TIMESTAMPTZ;
