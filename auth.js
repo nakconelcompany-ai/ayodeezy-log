@@ -94,11 +94,7 @@ if (!firebaseConfig.apiKey) {
 
   $('google').onclick = () => run(async () => {
     const credential = await authApi.signInWithPopup(auth, new authApi.GoogleAuthProvider());
-    if (!credential.user.emailVerified) {
-      await requestCode(credential.user);
-      return;
-    }
-    await establishSession(credential.user);
+    await requestCode(credential.user);
   });
 
   $('resend').onclick = () => run(async () => {
