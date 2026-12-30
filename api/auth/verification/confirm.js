@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     const challengeId = String(req.body?.challengeId || "");
     if (!/^\d{6}$/.test(code)) return json(res, 400, { error: "Enter the six-digit code." });
     const db = sql();
-    if (!/^\\d+$/.test(challengeId)) return json(res, 400, { error: "Request a new verification code." });
+    if (!/^\d+$/.test(challengeId)) return json(res, 400, { error: "Request a new verification code." });
     const rows = await db`SELECT id, code_hash, attempts, expires_at, consumed
       FROM email_verification_codes WHERE id = ${challengeId} AND firebase_uid = ${user.uid}
       LIMIT 1`;
