@@ -6,12 +6,6 @@ export default async function handler(req, res) {
     const user = await verifyIdToken(req);
     if (!user.email) return json(res, 400, { error: "An email address is required." });
     const db = sql();
-    const recent = await db`SELECT created_at FROM email_verification_codes
-      WHERE firebase_uid = ${user.uid} ORDER BY created_at DESC LIMIT 1`;
-    if (recent.length && Date.now() - new Date(recent[0].created_at).getTime() < 60_000) {
-      return json(res, 429, { error: "Please wait one minute before requesting another code." });
-    }
-
     const code = newCode();
     const codeHash = hashCode(user.uid, code);
     const inserted = await db`INSERT INTO email_verification_codes
