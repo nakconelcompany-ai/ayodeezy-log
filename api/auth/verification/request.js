@@ -5,8 +5,6 @@ export default async function handler(req, res) {
   try {
     const user = await verifyIdToken(req);
     if (!user.email) return json(res, 400, { error: "An email address is required." });
-    if (user.email_verified) return json(res, 200, { ok: true, alreadyVerified: true });
-
     const db = sql();
     const recent = await db`SELECT created_at FROM email_verification_codes
       WHERE firebase_uid = ${user.uid} ORDER BY created_at DESC LIMIT 1`;
@@ -16,10 +14,12 @@ export default async function handler(req, res) {
 
     const code = newCode();
     const codeHash = hashCode(user.uid, code);
-    await db`INSERT INTO email_verification_codes
-      (firebase_uid, email, code_hash, expires_at, attempts, consumed, created_at)
+    const inserted = await db`INSERT INTO email_verification_codes
+      (firebase_uid, email, code_hash, expires_at, attempts, consumed, verified_at, created_at)
       VALUES (${user.uid}, ${user.email.toLowerCase()}, ${codeHash},
-      now() + interval '10 minutes', 0, false, now())`;
+      now() + interval '10 minutes', 0, false, NULL, now())
+      RETURNING id`;
+    const challengeId = String(inserted[0].id);
 
     const apiKey = process.env.BREVO_API_KEY;
     const sender = process.env.BREVO_SENDER_EMAIL;
@@ -39,6 +39,6 @@ export default async function handler(req, res) {
       console.error("Brevo rejected email:", response.status);
       throw new Error("Brevo email delivery failed");
     }
-    return json(res, 200, { ok: true, message: "A six-digit verification code has been sent." });
+    return json(res, 200, { ok: true, challengeId, message: "A six-digit verification code has been sent." });
   } catch (error) { return errorResponse(res, error); }
 }
