@@ -1,7 +1,7 @@
 import { firebaseConfig } from './firebase-config.js';
 
 const $ = id => document.getElementById(id);
-const say = text => { $('note').textContent = text; };
+const say = text => { const target = location.hash === '#verify' ? $('verifyNote') : $('note'); if (target) target.textContent = text; };
 const messages = {
   'auth/email-already-in-use': 'That email already has an account. Log in instead.',
   'auth/invalid-email': 'Enter a valid email address.',
@@ -16,15 +16,6 @@ let pendingVerification = false;
 let currentChallengeId = null;
 let authApi, auth;
 
-function showCode(show) {
-  pendingVerification = show;
-  $('codeWrap').classList.toggle('hide', !show);
-  $('verifyCode').classList.toggle('hide', !show);
-  $('resend').classList.toggle('hide', !show);
-  $('go').classList.toggle('hide', show);
-  $('google').classList.toggle('hide', show);
-  $('forgot').classList.toggle('hide', show);
-}
 async function api(path, token, body = {}) {
   const response = await fetch(path, {
     method: 'POST',
@@ -41,15 +32,18 @@ async function establishSession(user) {
   const token = await user.getIdToken(true);
   await api('/api/auth/session/login', token, { challengeId: currentChallengeId });
   currentChallengeId = null;
+  window.otpChallengeReady = false;
   window.signedIn = true;
   window.emailVerified = true;
   location.hash = 'dashboard';
 }
 async function requestCode(user) {
   const result = await api('/api/auth/verification/request', await user.getIdToken(true));
+  if (!result.challengeId) throw new Error('The verification request did not return a challenge. Please try again.');
   currentChallengeId = result.challengeId;
-  showCode(true);
-  say('We sent a six-digit code to your email. It expires in 10 minutes.');
+  window.otpChallengeReady = true;
+  location.hash = 'verify';
+  say('A six-digit code has been sent. Check your inbox and spam folder.');
 }
 
 if (!firebaseConfig.apiKey) {
@@ -116,7 +110,7 @@ if (!firebaseConfig.apiKey) {
     window.signedIn = false;
     window.emailVerified = false;
     currentChallengeId = null;
-    showCode(false);
+    window.otpChallengeReady = false;
     location.hash = 'login';
   });
 
