@@ -9,7 +9,11 @@ const messages = {
   'auth/weak-password': 'Use at least 8 characters.',
   'auth/too-many-requests': 'Too many attempts. Wait a little and try again.',
   'auth/popup-closed-by-user': 'Google sign-in was closed.',
-  'auth/unauthorized-domain': 'This web address is not yet allowed in Firebase.'
+  'auth/unauthorized-domain': 'This web address is not yet allowed in Firebase.',
+  'auth/web-storage-unsupported': 'This browser is blocking sign-in storage. Please allow website data for this site and try again.',
+  'auth/cancelled-popup-request': 'Another Google sign-in window is already open. Close it and try again.',
+  'auth/popup-blocked': 'Your browser blocked the Google sign-in window. Allow pop-ups for this site and try again.',
+  'auth/operation-not-supported-in-this-environment': 'Google sign-in is not supported in this browser mode. Open the site in Safari or Chrome and try again.'
 };
 const buttons = ['go', 'google', 'forgot'].map($);
 let authApi, auth;
@@ -41,6 +45,9 @@ if (!firebaseConfig.apiKey) {
   const appApi = await import(base + 'firebase-app.js');
   authApi = await import(base + 'firebase-auth.js');
   auth = authApi.getAuth(appApi.initializeApp(firebaseConfig));
+  // Use durable browser persistence so sign-in state survives iOS tab/app switching.
+  // Google auth stays popup-based; do not use redirect flow in storage-partitioned browsers.
+  await authApi.setPersistence(auth, authApi.browserLocalPersistence);
 
   const run = async task => {
     buttons.forEach(button => button.disabled = true);
@@ -69,7 +76,9 @@ if (!firebaseConfig.apiKey) {
   });
 
   $('google').onclick = () => run(async () => {
-    const credential = await authApi.signInWithPopup(auth, new authApi.GoogleAuthProvider());
+    const provider = new authApi.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const credential = await authApi.signInWithPopup(auth, provider);
     await establishSession(credential.user);
   });
 
