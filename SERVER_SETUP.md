@@ -13,6 +13,10 @@ Keep the Firebase service-account private key secret. If it was ever exposed, re
 
 In Paystack, set the webhook URL to `https://YOUR-SITE/api/wallet/webhook`.
 
+- `FIVESIM_API_KEY`: the 5sim protocol API key.
+- `FIVESIM_TO_NAIRA`: naira you pay for 1 unit of 5sim price.
+- `PRICE_MARKUP`: optional, default 2.
+
 ## Neon setup
 
 1. Open the Neon SQL Editor.

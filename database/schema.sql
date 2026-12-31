@@ -50,3 +50,18 @@ CREATE TABLE IF NOT EXISTS wallet_pins (
   attempts INTEGER NOT NULL DEFAULT 0,
   locked_until TIMESTAMPTZ
 );
+
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGSERIAL PRIMARY KEY,
+  firebase_uid TEXT NOT NULL REFERENCES app_users(firebase_uid),
+  product TEXT NOT NULL,
+  country TEXT NOT NULL,
+  price_kobo BIGINT NOT NULL,
+  provider_id BIGINT,
+  phone TEXT,
+  code TEXT,
+  status TEXT NOT NULL DEFAULT 'buying',
+  expires_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS orders_user_idx ON orders (firebase_uid, id DESC);

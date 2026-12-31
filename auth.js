@@ -1,6 +1,7 @@
 import { firebaseConfig } from './firebase-config.js';
 
 import { initWallet, loadWallet, clearWallet } from './wallet.js';
+import { loadNumbers, clearNumbers } from './numbers.js';
 
 const $ = id => document.getElementById(id);
 const say = message => { const target = $('note'); if (target) target.textContent = message; };
@@ -40,6 +41,7 @@ async function establishSession(user) {
   location.hash = 'dashboard';
   showVerification(user);
   await loadWallet();
+  loadNumbers();
 }
 
 function showVerification(user) {
@@ -59,6 +61,7 @@ async function restore(user) {
       if (returning || ['', '#login', '#signup'].includes(location.hash)) history.replaceState(null, '', location.search + '#dashboard');
       showVerification(user);
       await loadWallet();
+  loadNumbers();
     }
   } catch (error) { say(error.message); }
   window.authReady = true;
@@ -122,6 +125,7 @@ if (!firebaseConfig.apiKey) {
     await fetch('/api/auth/session/logout', { method: 'POST', credentials: 'same-origin' });
     await authApi.signOut(auth);
     clearWallet();
+    clearNumbers();
     window.signedIn = false;
     window.emailVerified = false;
     location.hash = 'login';
