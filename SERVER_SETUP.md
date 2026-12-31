@@ -9,6 +9,10 @@ The site uses Firebase Authentication for email/password and Google sign-in, Neo
 
 Keep the Firebase service-account private key secret. If it was ever exposed, revoke it in Google Cloud and create a replacement.
 
+- `PAYSTACK_SECRET_KEY`: from Paystack → Settings → API Keys & Webhooks. Start with the test key.
+
+In Paystack, set the webhook URL to `https://YOUR-SITE/api/wallet/webhook`.
+
 ## Neon setup
 
 1. Open the Neon SQL Editor.

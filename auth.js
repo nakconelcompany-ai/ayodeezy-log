@@ -1,5 +1,7 @@
 import { firebaseConfig } from './firebase-config.js';
 
+import { loadWallet, clearWallet } from './wallet.js';
+
 const $ = id => document.getElementById(id);
 const say = message => { const target = $('note'); if (target) target.textContent = message; };
 const messages = {
@@ -36,6 +38,31 @@ async function establishSession(user) {
   window.signedIn = true;
   window.emailVerified = true;
   location.hash = 'dashboard';
+  showVerification(user);
+  await loadWallet();
+}
+
+function showVerification(user) {
+  $('verifyText').textContent = user.emailVerified ? 'Email verified' : 'Email not verified';
+  $('verifyHelp').textContent = user.email || '';
+}
+
+// After a refresh or a return from Paystack, reopen the dashboard.
+async function restore(user) {
+  const returning = new URLSearchParams(location.search).has('reference');
+  try {
+    if (user) {
+      const me = await fetch('/api/auth/session/me', { credentials: 'same-origin' });
+      if (me.status === 401) await api('/api/auth/session/login', await user.getIdToken(true));
+      else if (!me.ok) throw new Error('Could not load your account.');
+      window.signedIn = true;
+      if (returning || ['', '#login', '#signup'].includes(location.hash)) history.replaceState(null, '', location.search + '#dashboard');
+      showVerification(user);
+      await loadWallet();
+    }
+  } catch (error) { say(error.message); }
+  window.authReady = true;
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
 }
 
 if (!firebaseConfig.apiKey) {
@@ -92,6 +119,7 @@ if (!firebaseConfig.apiKey) {
   $('out').onclick = () => run(async () => {
     await fetch('/api/auth/session/logout', { method: 'POST', credentials: 'same-origin' });
     await authApi.signOut(auth);
+    clearWallet();
     window.signedIn = false;
     window.emailVerified = false;
     location.hash = 'login';
@@ -109,7 +137,9 @@ if (!firebaseConfig.apiKey) {
   $('themeToggle').onclick = toggleTheme;
   $('themeToggle2').onclick = toggleTheme;
 
+  let first = true;
   authApi.onAuthStateChanged(auth, user => {
+    if (first) { first = false; restore(user); }
     if (user) {
       $('who').textContent = user.email || 'Email not available';
       $('sideEmail').textContent = user.email || 'Your account';
