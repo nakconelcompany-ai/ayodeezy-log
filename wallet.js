@@ -1,6 +1,9 @@
 const $ = id => document.getElementById(id);
 const naira = kobo => '₦' + (kobo / 100).toLocaleString('en-NG', { minimumFractionDigits: 2 });
-let hasPin = false;
+let hasPin = false, resetting = false, authApi, auth;
+
+export function initWallet(api, instance) { authApi = api; auth = instance; }
+const usesPassword = () => auth.currentUser.providerData.some(p => p.providerId === 'password');
 
 async function call(path, body) {
   const response = await fetch(path, body && {
@@ -13,8 +16,11 @@ async function call(path, body) {
 }
 
 function showPin() {
-  $('currentPinRow').hidden = !hasPin;
-  $('pinSave').textContent = hasPin ? 'Change PIN' : 'Set PIN';
+  $('currentPinRow').hidden = !hasPin || resetting;
+  $('resetRow').hidden = !resetting || !usesPassword();
+  $('pinForgot').hidden = !hasPin;
+  $('pinForgot').textContent = resetting ? 'Cancel' : 'Forgot PIN?';
+  $('pinSave').textContent = resetting ? 'Reset PIN' : hasPin ? 'Change PIN' : 'Set PIN';
 }
 
 export async function loadWallet() {
@@ -33,7 +39,9 @@ export async function loadWallet() {
 }
 
 export function clearWallet() {
+  resetting = false;
   $('balance').textContent = '—';
+  ['resetPassword', 'currentPin', 'newPin', 'newPin2'].forEach(id => $(id).value = '');
   $('walletNote').textContent = $('pinNote').textContent = '';
 }
 
@@ -45,13 +53,36 @@ $('fundBtn').onclick = async () => {
   $('fundBtn').disabled = false;
 };
 
-$('pinSave').onclick = async () => {
-  if ($('newPin').value !== $('newPin2').value) return void ($('pinNote').textContent = 'The two PINs do not match.');
+async function reset(pin) {
+  const user = auth.currentUser;
   try {
-    await call('/api/pin', { pin: $('newPin').value, currentPin: $('currentPin').value });
+    if (usesPassword()) {
+      await authApi.reauthenticateWithCredential(user, authApi.EmailAuthProvider.credential(user.email, $('resetPassword').value));
+    } else {
+      await authApi.reauthenticateWithPopup(user, new authApi.GoogleAuthProvider());
+    }
+  } catch { throw new Error('We could not confirm it is you. Check your password or Google account.'); }
+  const response = await fetch('/api/pin/reset', {
+    method: 'POST', credentials: 'same-origin',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await user.getIdToken(true) },
+    body: JSON.stringify({ pin })
+  });
+  if (!response.ok) throw new Error((await response.json().catch(() => ({}))).error || 'Could not reset the PIN.');
+}
+
+$('pinForgot').onclick = () => { resetting = !resetting; $('pinNote').textContent = ''; showPin(); };
+
+$('pinSave').onclick = async () => {
+  const pin = $('newPin').value;
+  if (!/^\d{4}$/.test(pin)) return void ($('pinNote').textContent = 'Use exactly 4 digits.');
+  if (pin !== $('newPin2').value) return void ($('pinNote').textContent = 'The two PINs do not match.');
+  try {
+    if (resetting) await reset(pin);
+    else await call('/api/pin', { pin, currentPin: $('currentPin').value });
     hasPin = true;
+    resetting = false;
     showPin();
     $('pinNote').textContent = 'PIN saved.';
-    ['currentPin', 'newPin', 'newPin2'].forEach(id => $(id).value = '');
+    ['resetPassword', 'currentPin', 'newPin', 'newPin2'].forEach(id => $(id).value = '');
   } catch (error) { $('pinNote').textContent = error.message; }
 };

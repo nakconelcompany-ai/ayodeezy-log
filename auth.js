@@ -1,6 +1,6 @@
 import { firebaseConfig } from './firebase-config.js';
 
-import { loadWallet, clearWallet } from './wallet.js';
+import { initWallet, loadWallet, clearWallet } from './wallet.js';
 
 const $ = id => document.getElementById(id);
 const say = message => { const target = $('note'); if (target) target.textContent = message; };
@@ -75,6 +75,8 @@ if (!firebaseConfig.apiKey) {
   // Use durable browser persistence so sign-in state survives iOS tab/app switching.
   // Google auth stays popup-based; do not use redirect flow in storage-partitioned browsers.
   await authApi.setPersistence(auth, authApi.browserLocalPersistence);
+
+  initWallet(authApi, auth);
 
   const run = async task => {
     buttons.forEach(button => button.disabled = true);
